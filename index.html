@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>专属 3D 手势粒子圣诞树 · 圣诞定制礼物</title>
+    <meta name="description" content="用手势和照片点亮的专属 3D 粒子圣诞树，支持定制姓名祝福与一键贺卡保存。">
+    <meta name="theme-color" content="#050d1a">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="专属 3D 手势粒子圣诞树">
+    <meta property="og:description" content="挥挥手点亮漫天星云，把珍藏照片挂上专属 3D 圣诞树。">
+    <meta property="og:url" content="https://eli941280-droid.github.io/christmas-tree-3d-gift/">
+    <meta property="og:image" content="https://eli941280-droid.github.io/christmas-tree-3d-gift/assets/og-image.png">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "./vendor/three/three.module.js",
+            "three/addons/": "./vendor/three/addons/",
+            "@mediapipe/tasks-vision": "./vendor/mediapipe/vision_bundle.mjs"
+        }
+    }
+    </script>
+</head>
+<body class="theme-gold">
+
+    <div id="loader">
+        <div class="spinner"></div>
+        <div class="loader-text">正在点亮专属星光</div>
+    </div>
+
+    <div id="canvas-container"></div>
+
+    <div id="ui-layer">
+        <header class="title-block">
+            <h1 id="main-title">Merry Christmas</h1>
+            <p id="sub-title" hidden></p>
+        </header>
+
+        <div class="controls-wrapper">
+            <div class="btn-group">
+                <label class="upload-btn">
+                    上传照片
+                    <input type="file" id="file-input" multiple accept="image/*">
+                </label>
+
+                <label class="upload-btn desktop-only">
+                    导入文件夹
+                    <input type="file" id="folder-input" webkitdirectory directory multiple>
+                </label>
+            </div>
+            <div class="btn-group">
+                <button class="upload-btn" id="theme-btn" type="button">换配色</button>
+                <button class="upload-btn" id="music-btn" type="button">音乐：开</button>
+            </div>
+            <div class="btn-group">
+                <button class="upload-btn" id="save-btn" type="button">保存贺卡</button>
+                <button class="upload-btn" id="help-btn" type="button">玩法</button>
+            </div>
+            <p class="hint-text desktop-only">
+                拖拽旋转 · 滚轮缩放<br>
+                H 隐藏界面 · T 聚树 · S 星云 · D 调试
+            </p>
+        </div>
+
+        <nav id="mode-dock" aria-label="快捷交互控制">
+            <button class="dock-btn active" type="button" data-action="tree">聚成树</button>
+            <button class="dock-btn" type="button" data-action="scatter">星云散开</button>
+            <button class="dock-btn" type="button" data-action="focus">放大照片</button>
+            <button class="dock-btn" type="button" data-action="letter">祝福信</button>
+            <button class="dock-btn" type="button" data-action="hide">清屏</button>
+        </nav>
+    </div>
+
+    <button id="restore-ui-btn" type="button" title="显示界面">显示界面</button>
+
+    <div id="letter-modal" hidden>
+        <div class="onboarding-card letter-card">
+            <p class="letter-tag">CHRISTMAS LETTER</p>
+            <h2 id="letter-recipient">致最特别的你</h2>
+            <p id="letter-body" class="letter-body"></p>
+            <p id="letter-signature" class="letter-signature"></p>
+            <button class="upload-btn onboarding-start" id="letter-close" type="button">收下这份心意</button>
+        </div>
+    </div>
+
+    <div id="onboarding" hidden>
+        <div class="onboarding-card">
+            <h2>用手势点亮这棵树</h2>
+            <ul class="gesture-list">
+                <li>
+                    <span class="gesture-emoji">✊</span>
+                    <strong>握紧拳头</strong>
+                    <span>粒子聚合成专属圣诞树</span>
+                </li>
+                <li>
+                    <span class="gesture-emoji">🖐️</span>
+                    <strong>张开手掌</strong>
+                    <span>炸裂成星云，移动手掌转动视角</span>
+                </li>
+                <li>
+                    <span class="gesture-emoji">🤏</span>
+                    <strong>捏合手指</strong>
+                    <span>抓取一张拍立得回忆放大到眼前</span>
+                </li>
+            </ul>
+            <p class="onboarding-note">
+                手机与无摄像头同样能玩：可直接点击底部「聚成树 / 星云散开 / 放大照片」按钮，或拖拽旋转屏幕。<br>
+                <span class="desktop-only">快捷键：<kbd>T</kbd> 聚树 · <kbd>S</kbd> 散开 · <kbd>H</kbd> 清屏</span>
+            </p>
+            <button class="upload-btn onboarding-start" id="onboarding-close" type="button">开启圣诞惊喜</button>
+        </div>
+    </div>
+
+    <div id="webcam-wrapper">
+        <video id="webcam" autoplay playsinline muted></video>
+        <div id="debug-info">—</div>
+        <div id="status-info">正在初始化…</div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
